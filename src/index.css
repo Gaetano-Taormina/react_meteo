@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+/* Tema Tailwind v4 (configurazione CSS-first): i colori della app.
+   I suffissi -wx sono le tinte meteo dinamiche (niente viola da
+   gradiente: terrose e naturali, come le tinte di Breezy Weather). */
+@theme {
+  --color-night: #0e1013;
+  --color-surface: #1d2027;
+  --color-raised: #262a33;
+  --color-line: #2a2e37;
+  --color-frost: #e8e8e8;
+  --color-muted: #9aa0aa;
+  --color-ink: #e8a33d;
+  --color-sunwx: #e8a33d;
+  --color-suncloud: #d9a441;
+  --color-slatewx: #8b9bb0;
+  --color-fogwx: #93a39b;
+  --color-tealwx: #3f9dbd;
+  --color-icewx: #a8cfe8;
+  --color-ember: #d98e3a;
+}
+
+@layer base {
+  body {
+    @apply bg-night text-frost antialiased;
+    font-family: system-ui, sans-serif;
+  }
+}
