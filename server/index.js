@@ -92,8 +92,9 @@ app.use((req, res) => {
   res.status(404).send('<h1>404 — pagina non trovata</h1><p><a href="/">Torna a React Meteo</a></p>')
 })
 
-// Gestione errori: 4 argomenti, firma richiesta da Express.
-app.use((error, req, res, next) => {
+// Gestione errori: 4 argomenti, firma richiesta da Express per riconoscere
+// l'error handler; _next resta dichiarato anche se non usato.
+app.use((error, req, res, _next) => {
   console.error(error)
   res.status(500).send('<h1>500 — errore del server</h1><p><a href="/">Torna a React Meteo</a></p>')
 })

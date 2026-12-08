@@ -123,8 +123,9 @@ router.delete('/:id', async (req, res, next) => {
 })
 
 // Error handler del router: per le API risponde in JSON, non in HTML
-// come quello globale di index.js.
-router.use((error, req, res, next) => {
+// come quello globale di index.js. La firma a 4 argomenti è come Express
+// riconosce un error handler: _next resta dichiarato anche se non usato.
+router.use((error, req, res, _next) => {
   console.error(error)
   res.status(500).json({ success: false, message: 'Errore interno del server', data: null })
 })
