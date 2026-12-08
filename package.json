@@ -20,8 +20,5 @@
     "@vitejs/plugin-react": "^5.0.0",
     "tailwindcss": "^4.3.5",
     "vite": "^7.0.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
   }
 }

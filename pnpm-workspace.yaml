@@ -1,0 +1,5 @@
+# Impostazioni pnpm (da pnpm 10+ vivono qui, non più in package.json).
+# pnpm blocca gli script di install delle dipendenze per sicurezza:
+# esbuild ne ha bisogno per preparare il proprio binario.
+onlyBuiltDependencies:
+  - esbuild
