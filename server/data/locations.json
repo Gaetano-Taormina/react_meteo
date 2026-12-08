@@ -1,0 +1,29 @@
+[
+  {
+    "id": "41.9028,12.4964",
+    "name": "Roma",
+    "country": "Italia",
+    "admin1": "Lazio",
+    "latitude": 41.9028,
+    "longitude": 12.4964,
+    "timezone": "Europe/Rome"
+  },
+  {
+    "id": "40.35481,18.17244",
+    "name": "Lecce",
+    "admin1": "Puglia",
+    "country": "Italia",
+    "latitude": 40.35481,
+    "longitude": 18.17244,
+    "timezone": "Europe/Rome"
+  },
+  {
+    "id": "38.1166,13.3636",
+    "name": "Palermo",
+    "admin1": "Sicilia",
+    "country": "Italia",
+    "latitude": 38.1166,
+    "longitude": 13.3636,
+    "timezone": "Europe/Rome"
+  }
+]
