@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "lint": "oxlint",
     "start": "node --env-file-if-exists=.env server/index.js",
     "preview": "pnpm build && pnpm start"
   },
