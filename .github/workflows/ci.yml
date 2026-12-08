@@ -1,0 +1,58 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    name: Install & Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 12.26.0
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'pnpm'
+
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
+
+    - name: Run Production Build
+      run: pnpm build
+
+    - name: Upload Build Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-dist
+        path: dist/
+        retention-days: 7
+
+    - name: Trigger Render Deploy on CI Success
+      if: github.ref == 'refs/heads/main' && success() && github.event_name == 'push'
+      run: |
+        if [ -n "${{ secrets.RENDER_DEPLOY_HOOK }}" ]; then
+          echo "🚀 CI passed. Triggering Render production deployment..."
+          curl -s -S -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+        else
+          echo "ℹ️ RENDER_DEPLOY_HOOK secret is not configured in GitHub Secrets. Skipping automatic webhook call."
+        fi

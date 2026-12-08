@@ -1,0 +1,45 @@
+version: 2
+updates:
+  # Dipendenze del progetto (repo singola, non monorepo)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      react-ecosystem:
+        patterns:
+          - "react*"
+          - "react-dom"
+      vite-and-build:
+        patterns:
+          - "vite*"
+          - "@vitejs/*"
+      tailwind-ecosystem:
+        patterns:
+          - "tailwind*"
+          - "@tailwindcss/*"
+      # Aggiorna insieme minor e patch per non aprire troppe PR
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Aggiornamento automatico delle GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "ci"
+      - "dependencies"
+    commit-message:
+      prefix: "chore(ci)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
