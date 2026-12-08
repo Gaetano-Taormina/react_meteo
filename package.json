@@ -19,6 +19,11 @@
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^5.0.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^7.0.0"
+    "vite": "^8.4.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
